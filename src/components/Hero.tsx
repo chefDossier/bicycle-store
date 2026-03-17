@@ -16,10 +16,10 @@ export default function Hero() {
       {/* On garde l'aspect ratio pour la structure */}
       <div className="relative w-full aspect-[2/1] min-h-[500px] flex items-center justify-center">
         <Image
-          src="/images/bike-hero.png" // Ton image originale ici
+          src="/images/bicycles/bike-hero.png" // Ton image originale ici
           alt="SIKK Beach Cruiser sur fond de graffiti"
           fill 
-          priority 
+          priority
           className="object-cover object-center opacity-90" // Légère opacité pour faire ressortir le texte
         />
 
@@ -37,18 +37,21 @@ export default function Hero() {
             {/* Le texte massique SIKK BEACH CRUISERS */}
             {/* CORRECTION : text-9xl (2x plus gros), et stroke TRÈS prononcé */}
             <h2 
-              className="text-white text-5xl md:text-9xl font-extrabold uppercase tracking-tighter leading-none"
+              className="text-white text-4xl md:text-8xl font-extrabold uppercase tracking-tighter leading-none"
               style={{
-                fontFamily: 'serif', // Western-style font
-                // WebkitTextStroke pour un contour noir TRÈS épais et net
-                WebkitTextStroke: '12px black', 
-                // Paint-order pour s'assurer que le stroke est *derrière* le remplissage blanc
+                fontFamily: 'serif',
+                /* On utilise une variable CSS pour adapter le contour : 
+                  3px sur mobile, 8px sur desktop (plus équilibré que 12px) 
+                */
+                WebkitTextStroke: 'var(--stroke-width, 3px) black',
                 paintOrder: 'stroke fill',
-                // Text-shadow pour ajouter de la profondeur (effet 3D)
-                textShadow: '8px 8px 0px #000'
+                textShadow: 'var(--shadow-offset, 4px) var(--shadow-offset, 4px) 0px #000',
+                // @ts-ignore - Variables CSS personnalisées
+                '--stroke-width': 'clamp(3px, 1vw, 8px)',
+                '--shadow-offset': 'clamp(4px, 1vw, 8px)',
               }}
             >
-              
+              SIKK BEACH CRUISERS
             </h2>
           </div>
         </div>

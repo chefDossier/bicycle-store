@@ -89,7 +89,9 @@ export default function Navbar() {
         <div className="bg-[#FF0000] text-white py-2 px-6 flex justify-between items-center text-[11px] font-black uppercase tracking-widest border-b border-black/10">
           <div className="flex-1 hidden md:block"></div>
           <div className="flex items-center">
-            <span className="drop-shadow-sm">WE PICK UP THE PHONE! 480-270-4455 <span className="mx-2 opacity-50">|</span> Fast Nationwide Shipping 🚚</span>
+            <span className="drop-shadow-sm">
+            WE PICK UP THE PHONE! <a href="tel:4802704455" className="hover:underline">480-270-4455</a>
+            </span>
           </div>
           <div className="flex-1 flex justify-end items-center gap-5">
             <FaInstagram className="w-4 h-4 cursor-pointer hover:scale-125 transition-transform" />

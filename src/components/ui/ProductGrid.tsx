@@ -3,6 +3,8 @@
 import { useState, useMemo } from "react";
 import Image from "next/image";
 import { CATEGORIES, PRODUCTS } from "@/data"; // Importation des données propres
+import Link from "next/link";
+
 
 export default function ProductGrid() {
   const [activeTab, setActiveTab] = useState("popular");
@@ -73,12 +75,18 @@ export default function ProductGrid() {
 
       {/* Bouton View All */}
       <div className="flex justify-center">
-         <button className="group relative border-2 border-zinc-800 px-20 py-5 overflow-hidden transition-all hover:border-white">
-          <div className="absolute inset-0 bg-white translate-y-full group-hover:translate-y-0 transition-transform duration-300"></div>
-          <span className="relative z-10 text-xl font-black uppercase italic tracking-[0.2em] group-hover:text-black transition-colors">
+        <Link 
+            href="/collections/all" 
+            className="group relative border-2 border-zinc-800 px-20 py-5 overflow-hidden transition-all hover:border-white inline-block"
+        >
+            {/* Background qui remonte au hover */}
+            <div className="absolute inset-0 bg-white translate-y-full group-hover:translate-y-0 transition-transform duration-300"></div>
+            
+            {/* Texte qui change de couleur au hover */}
+            <span className="relative z-10 text-xl font-black uppercase italic tracking-[0.2em] group-hover:text-black transition-colors">
             View All
-          </span>
-        </button>
+            </span>
+        </Link>
       </div>
     </section>
   );
