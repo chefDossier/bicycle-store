@@ -1,9 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
-// On importe notre composant Navbar
-import Navbar from "@/components/layout/Navbar";
-import Footer from "@/components/layout/Footer";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -17,27 +14,20 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: "VELOX | Dominez la route",
-  description: "Bicyclettes de haute performance - Rouge, Noir, Blanc",
+  description: "Bicyclettes de haute performance",
 };
 
 export default function RootLayout({
   children,
-}: Readonly<{
+}: {
   children: React.ReactNode;
-}>) {
+}) {
   return (
-    <html lang="fr">
+    <html lang="fr" className="scroll-smooth">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased bg-brand-dark text-white`}
+        className={`${geistSans.variable} ${geistMono.variable} antialiased bg-brand-dark text-white custom-scrollbar`}
       >
-        {/* La Navbar apparaîtra sur toutes les pages */}
-        <Navbar />
-        
-        <main>
-          {children}
-        </main>
-
-        <Footer />
+        {children}
       </body>
     </html>
   );

@@ -1,46 +1,31 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
+  /* On définit tes couleurs directement ici pour Tailwind v4 */
+  --color-brand-red: #e11d48;
+  --color-brand-dark: #0a0a0a;
+  --color-brand-light: #ffffff;
+  
+  --color-background: var(--color-brand-dark); /* On force le noir par défaut */
+  --color-foreground: var(--color-brand-light);
+
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  
+  --background-image-aura-red: linear-gradient(to bottom right, #e11d48, #0a0a0a);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
+/* Nettoyage du body */
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--color-brand-dark);
+  color: var(--color-brand-light);
+  /* On laisse Tailwind gérer le reste via les classes du layout */
 }
 
+/* Tes utilitaires restent identiques */
 .outline-text {
   -webkit-text-stroke: 1px #ffffff;
   color: transparent;
-}
-
-@keyframes slide-down {
-  from {
-    transform: translateY(-100%);
-  }
-  to {
-    transform: translateY(0);
-  }
-}
-
-.animate-slide-down {
-  animation: slide-down 0.4s ease-out;
 }
 
 .custom-scrollbar::-webkit-scrollbar {
@@ -49,4 +34,4 @@ body {
 .custom-scrollbar::-webkit-scrollbar-thumb {
   background: #FF0000;
   border-radius: 10px;
-}
+} 
