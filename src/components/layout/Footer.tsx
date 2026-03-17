@@ -20,6 +20,13 @@ import {
 export default function Footer() {
   const currentYear = new Date().getFullYear();
 
+  // Configuration des liens d'information pour une maintenance facile
+  const infoLinks = [
+    { name: "Search", href: "#" },
+    { name: "Privacy Policy", href: "/policies/privacy-policy" },
+    { name: "Terms of Service", href: "/policies/terms-of-service" },
+  ];
+
   return (
     <footer className="bg-black text-white pt-24 pb-12 border-t border-zinc-900">
       <div className="max-w-7xl mx-auto px-6 lg:px-10">
@@ -77,10 +84,10 @@ export default function Footer() {
             <div className="space-y-6">
               <h4 className="text-[10px] font-black uppercase tracking-[0.3em] text-zinc-600">Information</h4>
               <ul className="space-y-4">
-                {["Search", "Privacy Policy", "Terms of Service"].map((item) => (
-                  <li key={item}>
-                    <Link href="#" className="text-xs font-black uppercase tracking-widest text-zinc-400 hover:text-white transition-colors">
-                      {item}
+                {infoLinks.map((item) => (
+                  <li key={item.name}>
+                    <Link href={item.href} className="text-xs font-black uppercase tracking-widest text-zinc-400 hover:text-white transition-colors">
+                      {item.name}
                     </Link>
                   </li>
                 ))}
@@ -92,7 +99,7 @@ export default function Footer() {
         {/* Bottom Section: Branding & Payments */}
         <div className="pt-12 border-t border-zinc-900 flex flex-col items-center gap-10">
           
-          {/* Logo central SIKK avec Image Next.js */}
+          {/* Logo central SIKK */}
           <div className="relative group">
             <div className="absolute inset-0 bg-white blur-3xl opacity-5 group-hover:opacity-10 transition-opacity" />
             <Image 
@@ -104,37 +111,37 @@ export default function Footer() {
             />
           </div>
 
-          {/* Payment Methods */}
-          <div className="flex flex-wrap justify-center gap-4 md:gap-8 opacity-90 hover:opacity-100 transition-opacity duration-500">
-            <SiAmericanexpress className="text-3xl text-[#0070d1] drop-shadow-[0_0_8px_rgba(0,112,209,0.3)]" />
-            <SiApplepay className="text-4xl text-white" />
-            <SiDiscover className="text-3xl text-[#ff6000] drop-shadow-[0_0_8px_rgba(255,96,0,0.3)]" />
-            <SiGooglepay className="text-4xl text-white" />
-            <SiMastercard className="text-3xl text-[#eb001b] drop-shadow-[0_0_8px_rgba(235,0,27,0.3)]" />
-            <SiPaypal className="text-3xl text-[#003087] drop-shadow-[0_0_8px_rgba(0,48,135,0.3)]" />
-            <SiShopify className="text-3xl text-[#95bf47] drop-shadow-[0_0_8px_rgba(149,191,71,0.3)]" />
-            <SiVisa className="text-3xl text-[#1a1f71] drop-shadow-[0_0_8px_rgba(26,31,113,0.3)]" />
+          {/* Payment Methods - Visibilité accrue avec propagation de couleur douce */}
+          <div className="flex flex-wrap justify-center gap-6 md:gap-10 opacity-100 transition-all duration-500">
+            <SiAmericanexpress className="text-3xl text-[#0070d1] drop-shadow-[0_0_12px_rgba(0,112,209,0.5)]" />
+            <SiApplepay className="text-4xl text-white drop-shadow-[0_0_8px_rgba(255,255,255,0.2)]" />
+            <SiDiscover className="text-3xl text-[#ff6000] drop-shadow-[0_0_12px_rgba(255,96,0,0.5)]" />
+            <SiGooglepay className="text-4xl text-white drop-shadow-[0_0_8px_rgba(255,255,255,0.2)]" />
+            <SiMastercard className="text-3xl text-[#eb001b] drop-shadow-[0_0_12px_rgba(235,0,27,0.5)]" />
+            <SiPaypal className="text-3xl text-[#003087] drop-shadow-[0_0_12px_rgba(0,48,135,0.5)]" />
+            <SiShopify className="text-3xl text-[#95bf47] drop-shadow-[0_0_12px_rgba(149,191,71,0.5)]" />
+            <SiVisa className="text-3xl text-[#1a1f71] drop-shadow-[0_0_12px_rgba(26,31,113,0.5)]" />
           </div>
 
           {/* Copyright & Mankis Branding */}
           <div className="flex flex-col items-center gap-4">
-            <a href="https://www.mankisglobal.com/" target="blank">
-                <div className="relative group flex flex-col items-center">
+            <a href="https://www.mankisglobal.com/" target="_blank" rel="noopener noreferrer">
+              <div className="relative group flex flex-col items-center">
                 <div className="absolute inset-0 bg-white blur-2xl opacity-0 group-hover:opacity-10 transition-opacity duration-700" />
                 <Image 
-                    src="/mankis-logo.png" 
-                    alt="Mankis Logo" 
-                    width={100}
-                    height={24}
-                    className="h-6 w-auto opacity-40 group-hover:opacity-100 grayscale group-hover:grayscale-0 transition-all duration-500"
+                  src="/mankis-logo.png" 
+                  alt="Mankis Logo" 
+                  width={100}
+                  height={24}
+                  className="h-6 w-auto opacity-40 group-hover:opacity-100 grayscale group-hover:grayscale-0 transition-all duration-500"
                 />
-            </div>
+              </div>
             </a>
 
             <p className="text-[9px] font-black uppercase tracking-[0.4em] text-zinc-600 text-center leading-loose">
               © {currentYear} SIKK BICYCLES. ALL RIGHTS RESERVED. <br />
               <span className="text-zinc-800 tracking-[0.2em]">
-                Powered by <span className="text-zinc-500 group-hover:text-white transition-colors">mankis</span>
+                Powered by <span className="text-zinc-500 hover:text-white transition-colors">mankis</span>
               </span>
             </p>
           </div>

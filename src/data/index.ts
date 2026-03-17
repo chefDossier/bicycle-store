@@ -13,24 +13,28 @@ export const PRODUCTS = [
   { 
     id: 1, 
     category: "popular", 
+    type: "ufo-ss-aluminum", 
     name: "SIKK SS Aluminum Frame Polished 7 Speed UFO Fat Tire Cruiser", 
     img: "/images/bicycles/bike1.jpg" 
   },
-  { 
+  {
     id: 3, 
     category: "popular", 
+    type: "ufo-7-speed", 
     name: "*NEW COLOR* SIKK SS Aluminum Green Frame 7 Speed UFO Fat Tire Cruiser", 
     img: "/images/bicycles/bike3.jpg" 
   },
   { 
     id: 101, 
     category: "popular", 
+    type: "wide-ride-3-0", 
     name: "SIKK XL Fat Tire Cruiser - Stealth Matte Black Limited Edition", 
     img: "/images/bicycles/bike-stealth.jpg" 
   },
   { 
     id: 102, 
     category: "popular", 
+    type: "ufo-7-speed",
     name: "Monster Beach Cruiser - Chrome & Red Hybrid 7-Speed", 
     img: "/images/bicycles/bike-monster.jpg" 
   },
@@ -39,24 +43,28 @@ export const PRODUCTS = [
   { 
     id: 2, 
     category: "men", 
+    type: "ufo-ss-aluminum",
     name: "SIKK SS Aluminum Frame Flat Black 7 Speed UFO Fat Tire Cruiser", 
     img: "/images/bicycles/bike2.jpg" 
   },
   { 
     id: 5, 
     category: "men", 
+    type: "wide-ride-ss", 
     name: "Classic Matte Black Cruiser - Reinforced Steel Frame", 
     img: "/images/bicycles/bikeflour.jpg" 
   },
   { 
     id: 201, 
     category: "men", 
+    type: "wide-ride-ss",
     name: "SIKK FatBoy - Raw Aluminum Finish Lowrider Edition", 
     img: "/images/bicycles/bike-raw.jpg" 
   },
   { 
     id: 202, 
     category: "men", 
+    type: "ufo-7-speed",
     name: "Desert Stormer - Sand Tan 7-Speed UFO Tire Cruiser", 
     img: "/images/bicycles/bike-desert.jpg" 
   },
@@ -65,24 +73,28 @@ export const PRODUCTS = [
   { 
     id: 4, 
     category: "women", 
+    type: "ufo-ss-aluminum",
     name: "*NEW* UNISEX SIKK SS Aluminum Frame STORMTROOPER 7 Speed UFO Fat Tire Cruiser", 
     img: "/images/bicycles/bike4.jpg" 
   },
   { 
     id: 301, 
     category: "women", 
+    type: "wide-ride-ss",
     name: "SIKK Women's Sky Blue - Aluminum Comfort Frame Cruiser", 
     img: "/images/bicycles/bike-blue.jpg" 
   },
   { 
     id: 302, 
     category: "women", 
+    type: "wide-ride-3-0",
     name: "Rose Gold Limited - Fat Tire Cruiser with Comfort Grip", 
     img: "/images/bicycles/bike-rose.jpg" 
   },
   { 
     id: 303, 
     category: "women", 
+    type: "ufo-7-speed",
     name: "SIKK White Pearl Edition - 7 Speed Fat Tire Step-Through", 
     img: "/images/bicycles/bike-pearl.jpg" 
   },
@@ -91,26 +103,76 @@ export const PRODUCTS = [
   { 
     id: 401, 
     category: "acc", 
+    type: "ufo-7-speed", // Exemple: On peut les lier à un type existant ou laisser vide si besoin
     name: "Heavy Duty SIKK U-Lock - Anti-Theft Security Grade", 
-    img: "/images/acc1.jpg" 
+    img: "/images/bicycles/acc1.jpg" 
   },
   { 
     id: 402, 
     category: "acc", 
+    type: "wide-ride-ss",
     name: "SIKK Comfort XL Saddle - Ergonomic Leather Padding", 
-    img: "/images/acc-seat.jpg" 
+    img: "/images/bicycles/acc-seat.jpg" 
   },
+
+  // --- APPAREL & GEAR ---
+  { 
+    id: 501, 
+    category: "apparel", 
+    type: "apparel", 
+    name: "SIKK Signature Logo Tee - Classic Black", 
+    img: "/images/apparel/tee-black.jpg" 
+  },
+  { 
+    id: 502, 
+    category: "apparel", 
+    type: "apparel", 
+    name: "SIKK Performance Riding Hoodie - Charcoal Heather", 
+    img: "/images/apparel/hoodie-charcoal.jpg" 
+  },
+  { 
+    id: 503, 
+    category: "apparel", 
+    type: "apparel", 
+    name: "UFO Series Trucker Hat - Red/White Mesh", 
+    img: "/images/apparel/hat-ufo.jpg" 
+  },
+  { 
+    id: 504, 
+    category: "apparel", 
+    type: "apparel", 
+    name: "SIKK Speed Shop Long Sleeve - White & Black", 
+    img: "/images/apparel/longsleeve.jpg" 
+  },
+  { 
+    id: 505, 
+    category: "apparel", 
+    type: "apparel", 
+    name: "Fat Tire Society Beanie - Stealth Black", 
+    img: "/images/apparel/beanie-stealth.jpg" 
+  },
+  { 
+    id: 506, 
+    category: "apparel", 
+    type: "apparel", 
+    name: "SIKK Retro Sun-Visor - Vintage Edition", 
+    img: "/images/apparel/visor.jpg" 
+  },
+
+  // --- ACCESSORIES (Ajouts pour compléter) ---
   { 
     id: 403, 
     category: "acc", 
-    name: "Front & Rear Fender Kit - Matte Black UFO Style", 
-    img: "/images/acc-fenders.jpg" 
+    type: "accessories", 
+    name: "SIKK LED Headlight - 500 Lumens Waterproof", 
+    img: "/images/bicycles/acc-light.jpg" 
   },
   { 
     id: 404, 
     category: "acc", 
-    name: "UFO Fat Tire Replacement - 26x4.0 High Traction", 
-    img: "/images/acc-tire.jpg" 
+    type: "accessories", 
+    name: "Fat Tire Rear Rack - Aluminum Heavy Duty", 
+    img: "/images/bicycles/acc-rack.jpg" 
   },
 ];
 
@@ -355,5 +417,146 @@ export const ACCESSORIES = [
     id: "a4",
     name: "Phone Holders",
     img: "/images/accessories/acc-phone.webp",
+  },
+  // --- NOUVELLES DONNÉES (Collection 1 à 28) ---
+  {
+    id: "a5",
+    name: "Collection_1",
+    img: "/images/accessories/collection_1.webp",
+  },
+  {
+    id: "a6",
+    name: "Collection_2",
+    img: "/images/accessories/collection_2.webp",
+  },
+  {
+    id: "a7",
+    name: "Collection_3",
+    img: "/images/accessories/collection_3.webp",
+  },
+  {
+    id: "a8",
+    name: "Collection_4",
+    img: "/images/accessories/collection_4.webp",
+  },
+  {
+    id: "a9",
+    name: "Collection_5",
+    img: "/images/accessories/collection_5.webp",
+  },
+  {
+    id: "a10",
+    name: "Collection_6",
+    img: "/images/accessories/collection_6.webp",
+  },
+  {
+    id: "a11",
+    name: "Collection_7",
+    img: "/images/accessories/collection_7.webp",
+  },
+  {
+    id: "a12",
+    name: "Collection_8",
+    img: "/images/accessories/collection_8.webp",
+  },
+  {
+    id: "a13",
+    name: "Collection_9",
+    img: "/images/accessories/collection_9.webp",
+  },
+  {
+    id: "a14",
+    name: "Collection_10",
+    img: "/images/accessories/collection_10.webp",
+  },
+  {
+    id: "a15",
+    name: "Collection_11",
+    img: "/images/accessories/collection_11.webp",
+  },
+  {
+    id: "a16",
+    name: "Collection_12",
+    img: "/images/accessories/collection_12.webp",
+  },
+  {
+    id: "a17",
+    name: "Collection_13",
+    img: "/images/accessories/collection_13.webp",
+  },
+  {
+    id: "a18",
+    name: "Collection_14",
+    img: "/images/accessories/collection_14.webp",
+  },
+  {
+    id: "a19",
+    name: "Collection_15",
+    img: "/images/accessories/collection_15.webp",
+  },
+  {
+    id: "a20",
+    name: "Collection_16",
+    img: "/images/accessories/collection_16.webp",
+  },
+  {
+    id: "a21",
+    name: "Collection_17",
+    img: "/images/accessories/collection_17.webp",
+  },
+  {
+    id: "a22",
+    name: "Collection_18",
+    img: "/images/accessories/collection_18.webp",
+  },
+  {
+    id: "a23",
+    name: "Collection_19",
+    img: "/images/accessories/collection_19.webp",
+  },
+  {
+    id: "a24",
+    name: "Collection_20",
+    img: "/images/accessories/collection_20.webp",
+  },
+  {
+    id: "a25",
+    name: "Collection_21",
+    img: "/images/accessories/collection_21.webp",
+  },
+  {
+    id: "a26",
+    name: "Collection_22",
+    img: "/images/accessories/collection_22.webp",
+  },
+  {
+    id: "a27",
+    name: "Collection_23",
+    img: "/images/accessories/collection_23.webp",
+  },
+  {
+    id: "a28",
+    name: "Collection_24",
+    img: "/images/accessories/collection_24.webp",
+  },
+  {
+    id: "a29",
+    name: "Collection_25",
+    img: "/images/accessories/collection_25.webp",
+  },
+  {
+    id: "a30",
+    name: "Collection_26",
+    img: "/images/accessories/collection_26.webp",
+  },
+  {
+    id: "a31",
+    name: "Collection_27",
+    img: "/images/accessories/collection_27.webp",
+  },
+  {
+    id: "a32",
+    name: "Collection_28",
+    img: "/images/accessories/collection_28.webp",
   },
 ];

@@ -6,6 +6,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { HiOutlineBars3, HiOutlineUser, HiOutlineShoppingCart } from "react-icons/hi2";
 import { FaInstagram, FaFacebookF, FaYoutube, FaTiktok } from "react-icons/fa";
 import MobileMenu from "./MobileMenu"; // Assure-toi que le chemin est correct
+import Link from "next/dist/client/link";
 
 export default function Navbar() {
   const [isSticky, setIsSticky] = useState(false);
@@ -65,9 +66,12 @@ export default function Navbar() {
 
       {/* Icônes de droite */}
       <div className="flex-1 flex justify-end gap-8 items-center">
-        <button className="text-white hover:text-[#FF0000] transition-all hover:scale-110">
-          <HiOutlineUser className="w-7 h-7" />
-        </button>
+        <Link 
+            href="/login" 
+            className="text-white hover:text-[#FF0000] transition-all hover:scale-110 flex items-center justify-center"
+            >
+            <HiOutlineUser className="w-7 h-7" />
+        </Link>
         <button className="relative text-white hover:text-[#FF0000] transition-all group hover:scale-110">
           <HiOutlineShoppingCart className="w-7 h-7 group-hover:drop-shadow-[0_0_15px_rgba(255,0,0,0.8)]" />
           <span className="absolute -top-1 -right-1 bg-[#FF0000] text-[9px] font-black w-4 h-4 flex items-center justify-center rounded-full border border-black text-white shadow-[0_0_8px_rgba(255,0,0,0.5)]">
