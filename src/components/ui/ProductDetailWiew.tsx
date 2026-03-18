@@ -21,7 +21,8 @@ interface Product {
   id: string | number;
   name: string;
   price: number;
-  category: string; // AJOUTÉ : Crucial pour le store et le filtrage
+  category: string; 
+  type: string; // AJOUTÉ : Pour correspondre aux besoins du store
   description: string;
   images: string[];
   colors?: string[] | ProductColor[];
@@ -57,7 +58,7 @@ export default function ProductDetailView({
   const openCart = useCartStore((state) => state.openCart);
 
   const initialColor = useMemo(() => {
-    if (!product.colors || product.colors.length === 0) return "";
+    if (!product.colors || product.colors.length === 0) return "Standard";
     const first = product.colors[0];
     return typeof first === "string" ? first : first.name;
   }, [product.colors]);
@@ -65,19 +66,21 @@ export default function ProductDetailView({
   const [selectedColor, setSelectedColor] = useState(initialColor);
   const [openAccordion, setOpenAccordion] = useState<string | null>("desc");
 
-  // Logique d'ajout au panier avec CATEGORY
+  // LOGIQUE D'AJOUT AU PANIER CORRIGÉE
   const handleAddToCart = () => {
     setIsAdding(true);
     
     addItem({
       id: `${product.id}-${selectedColor}`, 
+      productId: product.id.toString(), // AJOUTÉ : Identifiant de base du produit
       name: product.name,
       price: product.price,
       img: product.images[0],
       quantity: 1,
-      category: product.category, // PASSÉ AU STORE
+      category: product.category,
+      type: product.type || "product", // AJOUTÉ : Pour les suggestions dynamiques
       color: selectedColor
-    });
+    } as any);
 
     setTimeout(() => {
       setIsAdding(false);
@@ -277,7 +280,7 @@ export default function ProductDetailView({
           ))}
         </div>
 
-        {/* PAIRS WELL WITH - AVEC CATEGORY */}
+        {/* PAIRS WELL WITH - CORRIGÉ AVEC TOUS LES PARAMÈTRES REQUIS */}
         <div className="mt-12">
           <h3 className="text-[10px] font-black uppercase tracking-[0.3em] mb-6 italic text-zinc-500 border-b border-zinc-800 pb-2">
             Pairs Well With
@@ -309,13 +312,16 @@ export default function ProductDetailView({
                     onClick={(e) => {
                       e.preventDefault();
                       addItem({
-                        id: item.id,
+                        id: `${item.id}-Standard`, // Formaté pour éviter les conflits
+                        productId: item.id.toString(),
                         name: item.name,
                         price: item.price,
                         img: item.img,
                         quantity: 1,
-                        category: item.category || product.category // ASSURANCE DE LA CATÉGORIE
-                      });
+                        category: item.category || "accessories",
+                        type: item.type || "acc", // Donnée requise
+                        color: "Standard"
+                      } as any);
                       openCart();
                     }}
                     className="text-white hover:text-[#FF0000] transition-colors p-1"
