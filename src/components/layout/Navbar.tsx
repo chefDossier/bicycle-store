@@ -5,12 +5,18 @@ import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import { HiOutlineBars3, HiOutlineUser, HiOutlineShoppingCart } from "react-icons/hi2";
 import { FaInstagram, FaFacebookF, FaYoutube, FaTiktok } from "react-icons/fa";
-import MobileMenu from "./MobileMenu"; // Assure-toi que le chemin est correct
-import Link from "next/dist/client/link";
+import MobileMenu from "./MobileMenu"; 
+import Link from "next/link";
+// On importe le store pour piloter le panier
+import { useCartStore } from "@/store/useCartStore";
 
 export default function Navbar() {
   const [isSticky, setIsSticky] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  
+  // Récupération des fonctions et données du store
+  const openCart = useCartStore((state) => state.openCart);
+  const cartItemsCount = useCartStore((state) => state.items.length);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -38,11 +44,10 @@ export default function Navbar() {
         </button>
       </div>
 
-      {/* Logo Central Combiné (Icône + Texte) */}
+      {/* Logo Central */}
       <div className="flex-grow flex justify-center">
-        <div className="flex items-center gap-4 cursor-pointer group">
+        <Link href="/" className="flex items-center gap-4 cursor-pointer group">
           <div className="relative">
-            {/* Lueur basée sur la couleur vive du logo (#FF0000) */}
             <div className="absolute inset-0 bg-[#FF0000] blur-2xl opacity-0 group-hover:opacity-40 transition-opacity duration-700" />
             <Image 
               src="/logo.png" 
@@ -61,7 +66,7 @@ export default function Navbar() {
               Bicycles
             </span>
           </div>
-        </div>
+        </Link>
       </div>
 
       {/* Icônes de droite */}
@@ -72,11 +77,18 @@ export default function Navbar() {
             >
             <HiOutlineUser className="w-7 h-7" />
         </Link>
-        <button className="relative text-white hover:text-[#FF0000] transition-all group hover:scale-110">
+        
+        {/* BOUTON PANIER - Déclenche l'ouverture du CartSidebar */}
+        <button 
+          onClick={openCart}
+          className="relative text-white hover:text-[#FF0000] transition-all group hover:scale-110"
+        >
           <HiOutlineShoppingCart className="w-7 h-7 group-hover:drop-shadow-[0_0_15px_rgba(255,0,0,0.8)]" />
-          <span className="absolute -top-1 -right-1 bg-[#FF0000] text-[9px] font-black w-4 h-4 flex items-center justify-center rounded-full border border-black text-white shadow-[0_0_8px_rgba(255,0,0,0.5)]">
-            0
-          </span>
+          {cartItemsCount > 0 && (
+            <span className="absolute -top-1 -right-1 bg-[#FF0000] text-[9px] font-black w-4 h-4 flex items-center justify-center rounded-full border border-black text-white shadow-[0_0_8px_rgba(255,0,0,0.5)]">
+              {cartItemsCount}
+            </span>
+          )}
         </button>
       </div>
     </div>
@@ -84,13 +96,13 @@ export default function Navbar() {
 
   return (
     <header className="w-full font-sans relative z-[100]">
-      {/* Barre d'annonce statique */}
+      {/* Barre d'annonce */}
       <div className="relative z-10">
         <div className="bg-[#FF0000] text-white py-2 px-6 flex justify-between items-center text-[11px] font-black uppercase tracking-widest border-b border-black/10">
           <div className="flex-1 hidden md:block"></div>
-          <div className="flex items-center">
+          <div className="flex items-center text-center">
             <span className="drop-shadow-sm">
-            WE PICK UP THE PHONE! <a href="tel:4802704455" className="hover:underline">480-270-4455</a>
+              WE PICK UP THE PHONE! <a href="tel:4802704455" className="hover:underline">480-270-4455</a>
             </span>
           </div>
           <div className="flex-1 flex justify-end items-center gap-5">
@@ -104,7 +116,7 @@ export default function Navbar() {
         <MainNavContent sticky={false} />
       </div>
 
-      {/* Barre Sticky Animée */}
+      {/* Barre Sticky */}
       <AnimatePresence>
         {isSticky && (
           <motion.div
@@ -119,7 +131,7 @@ export default function Navbar() {
         )}
       </AnimatePresence>
 
-      {/* Rendu de la Sidebar */}
+      {/* Menus latéraux */}
       <MobileMenu isOpen={isMenuOpen} onClose={() => setIsMenuOpen(false)} />
     </header>
   );

@@ -5,6 +5,7 @@ import { PRODUCTS } from "@/data/index";
 import ProductCard from "./ProductCard";
 import { motion, AnimatePresence } from "framer-motion";
 import { HiChevronDown, HiChevronUp } from "react-icons/hi2";
+import ProductDetailView from "../../ui/ProductDetailWiew"; 
 
 interface ProductGridProps {
   collectionSlug?: string;
@@ -13,23 +14,15 @@ interface ProductGridProps {
 export default function ProductGrid({ collectionSlug }: ProductGridProps) {
   const [isExpanded, setIsExpanded] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
+  const [selectedProduct, setSelectedProduct] = useState<any | null>(null);
   const gridRef = useRef<HTMLDivElement>(null);
 
-  // --- LOGIQUE DE FILTRAGE MISE À JOUR ---
+  // --- LOGIQUE DE FILTRAGE ---
   const filteredProducts = PRODUCTS.filter((product) => {
-    // 1. Si le slug est "all", on affiche TOUT sans exception
-    if (collectionSlug === "all") {
-      return true;
-    }
-
-    // 2. Si on est sur une route dynamique spécifique (Bicycles, UFO, etc.)
+    if (collectionSlug === "all") return true;
     if (collectionSlug && collectionSlug !== "best-sellers") {
-      // On compare avec la catégorie ou le type (ex: 'apparel', 'acc', 'ufo-7-speed')
       return product.category === collectionSlug || product.type === collectionSlug;
     }
-
-    // 3. Par défaut (Home / Best Sellers) : On affiche tout sauf les accessoires et vêtements
-    // pour garder le focus sur les vélos vedettes
     return product.category !== 'acc' && product.category !== 'apparel';
   });
 
@@ -48,11 +41,7 @@ export default function ProductGrid({ collectionSlug }: ProductGridProps) {
     }
   };
 
-  // --- LOGIQUE D'AFFICHAGE ---
-  // On ne pagine (limite à 6) QUE sur la Home ou Best Sellers.
-  // Dans les collections spécifiques (All, Accessories, Apparel), on affiche tout directement.
   const shouldPaginate = !collectionSlug || collectionSlug === "best-sellers";
-  
   const visibleProducts = (shouldPaginate && !isExpanded) 
     ? filteredProducts.slice(0, 6) 
     : filteredProducts;
@@ -90,11 +79,21 @@ export default function ProductGrid({ collectionSlug }: ProductGridProps) {
                 exit={{ opacity: 0, scale: 0.9, transition: { duration: 0.3 } }}
                 transition={{ duration: 0.5, ease: [0.23, 1, 0.32, 1] }}
               >
-                <ProductCard product={product} />
+                <ProductCard 
+                  product={product} 
+                  onQuickView={() => setSelectedProduct({
+                    ...product,
+                    // Fusion des données réelles avec les données par défaut (roue de secours)
+                    images: product.images || [product.img],
+                    price: product.price || 1099.99,
+                    description: product.description || "High-quality SIKK engineering with custom fat tire geometry.",
+                    colors: product.colors || ["Chrome", "Matte Black", "Desert Sand"]
+                  })}
+                />
               </motion.div>
             ))}
 
-            {/* SKELETONS pendant le chargement */}
+            {/* État de chargement (Skeletons) */}
             {isLoading && (
               <>
                 {[...Array(3)].map((_, i) => (
@@ -123,7 +122,7 @@ export default function ProductGrid({ collectionSlug }: ProductGridProps) {
           </AnimatePresence>
         </div>
 
-        {/* Bouton Voir Plus - Masqué si on est dans "All" ou si tout est déjà affiché */}
+        {/* Bouton Pagination / Voir Plus */}
         {shouldPaginate && filteredProducts.length > 6 && (
           <div className="mt-20 flex justify-center">
             <motion.button
@@ -134,7 +133,6 @@ export default function ProductGrid({ collectionSlug }: ProductGridProps) {
               <span className="text-white text-[11px] font-black uppercase tracking-[0.4em]">
                 {isLoading ? "Loading..." : isExpanded ? "See Less" : "See More"}
               </span>
-              
               <div className="relative h-12 w-12 rounded-full border border-zinc-800 flex items-center justify-center overflow-hidden transition-colors group-hover:border-red-600">
                 {isLoading ? (
                   <motion.div 
@@ -157,6 +155,18 @@ export default function ProductGrid({ collectionSlug }: ProductGridProps) {
           </div>
         )}
       </div>
+
+      {/* --- MODAL DE DÉTAIL --- */}
+      <AnimatePresence>
+        {selectedProduct && (
+          <ProductDetailView 
+            product={selectedProduct} 
+            mode="modal" 
+            onClose={() => setSelectedProduct(null)}
+            relatedProducts={PRODUCTS.filter(p => p.id !== selectedProduct.id).slice(0, 4)} 
+          />
+        )}
+      </AnimatePresence>
     </section>
   );
 }

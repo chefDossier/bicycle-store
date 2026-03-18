@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { FEATURED_BIKES } from "@/data";
 
 export default function FeaturedBikes() {
@@ -17,7 +18,7 @@ export default function FeaturedBikes() {
         </div>
       </div>
 
-      {/* Grid avec décalage (Staggered Grid) pour casser le côté rigide */}
+      {/* Grid avec décalage (Staggered Grid) */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-px bg-zinc-900/30 border-y border-zinc-900">
         {FEATURED_BIKES.map((bike, index) => (
           <div 
@@ -46,12 +47,17 @@ export default function FeaturedBikes() {
               />
               
               {/* Overlay Prix "Chic" */}
-              <div className="absolute bottom-4 left-4 right-4 translate-y-full group-hover:translate-y-0 transition-transform duration-500">
+              <div className="absolute bottom-4 left-4 right-4 translate-y-full group-hover:translate-y-0 transition-transform duration-500 z-20">
                 <div className="backdrop-blur-md bg-white/5 border border-white/10 p-4 flex justify-between items-center">
                   <span className="text-white font-black text-xl">${bike.price}</span>
                   <div className="flex gap-1">
-                    {bike.colors?.map(c => (
-                      <div key={c} className="w-3 h-3 rounded-full border border-white/20" style={{ backgroundColor: c }} />
+                    {bike.colors?.map((c, i) => (
+                      <div 
+                        key={i} 
+                        className="w-3 h-3 rounded-full border border-white/20" 
+                        title={c.name}
+                        style={{ backgroundColor: c.code }} 
+                      />
                     ))}
                   </div>
                 </div>
@@ -60,16 +66,20 @@ export default function FeaturedBikes() {
 
             {/* Content */}
             <div className="relative z-10">
-              <h3 className="text-white font-black uppercase italic text-lg leading-tight mb-6 group-hover:text-[#FF0000] transition-colors">
+              <h3 className="text-white font-black uppercase italic text-lg leading-tight mb-6 group-hover:text-[#FF0000] transition-colors min-h-[56px]">
                 {bike.name}
               </h3>
               
-              <button className="w-full relative py-4 border border-zinc-800 overflow-hidden group/btn">
+              {/* Bouton transformé en Link pour navigation directe */}
+              <Link 
+                href={`/products/${bike.id}`}
+                className="block w-full relative py-4 border border-zinc-800 overflow-hidden group/btn text-center"
+              >
                 <div className="absolute inset-0 bg-[#FF0000] -translate-x-full group-hover/btn:translate-x-0 transition-transform duration-500" />
                 <span className="relative z-10 text-zinc-400 group-hover/btn:text-white font-bold uppercase italic text-sm tracking-widest transition-colors">
                   View Bike
                 </span>
-              </button>
+              </Link>
             </div>
           </div>
         ))}

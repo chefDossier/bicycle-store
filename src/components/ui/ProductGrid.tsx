@@ -2,13 +2,12 @@
 
 import { useState, useMemo } from "react";
 import Image from "next/image";
-import { CATEGORIES, PRODUCTS } from "@/data"; // Importation des données propres
+import { CATEGORIES, PRODUCTS } from "@/data"; 
 import Link from "next/link";
-
 
 export default function ProductGrid() {
   const [activeTab, setActiveTab] = useState("popular");
-
+  
   const filteredProducts = useMemo(() => {
     return PRODUCTS.filter(product => product.category === activeTab);
   }, [activeTab]);
@@ -22,7 +21,7 @@ export default function ProductGrid() {
       {/* --- TABS --- */}
       <div className="flex flex-wrap justify-center gap-1 mb-16">
         {CATEGORIES.map((cat) => {
-          const Icon = cat.icon; // On instancie l'icône ici
+          const Icon = cat.icon;
           return (
             <button
               key={cat.id}
@@ -47,11 +46,16 @@ export default function ProductGrid() {
         })}
       </div>
 
-      {/* --- GRID FILTRÉE --- */}
+      {/* --- GRID FILTRÉE (CARTES EN LIENS) --- */}
       <div key={activeTab} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-12 mb-16">
         {filteredProducts.map((product) => (
-          <div key={product.id} className="group flex flex-col items-center">
-            <div className="relative w-full aspect-square bg-zinc-900 mb-6 overflow-hidden">
+          <Link 
+            href={`/products/${product.id}`} // Lien vers la page dynamique
+            key={product.id} 
+            className="group flex flex-col items-center"
+          >
+            {/* Conteneur Image */}
+            <div className="relative w-full aspect-square bg-zinc-900 mb-6 overflow-hidden border border-transparent group-hover:border-red-600 transition-colors duration-300">
               <Image
                 src={product.img}
                 alt={product.name}
@@ -59,32 +63,33 @@ export default function ProductGrid() {
                 className="object-cover group-hover:scale-105 transition-transform duration-700"
               />
             </div>
-            <h3 className="text-center text-[14px] font-bold uppercase tracking-tight leading-snug h-14 mb-6 px-4 italic">
+
+            {/* Titre Produit */}
+            <h3 className="text-center text-[14px] font-bold uppercase tracking-tight leading-snug h-14 mb-6 px-4 italic group-hover:text-red-500 transition-colors">
               {product.name}
             </h3>
-            <button className="relative group/btn transform transition-transform active:scale-95">
-              <div className="bg-gradient-to-r from-[#FF1111] to-[#FF4444] px-12 py-3 -skew-x-[15deg] shadow-[4px_4px_0px_rgba(0,0,0,0.4)]">
+            
+            {/* Bouton stylisé (est maintenant un simple div visuel car le parent est un Link) */}
+            <div className="relative group/btn transform transition-transform active:scale-95">
+              <div className="bg-gradient-to-r from-[#FF1111] to-[#FF4444] px-12 py-3 -skew-x-[15deg] shadow-[4px_4px_0px_rgba(0,0,0,0.4)] group-hover:shadow-none group-hover:translate-x-1 group-hover:translate-y-1 transition-all">
                 <span className="inline-block skew-x-[15deg] text-white font-black italic uppercase text-xl tracking-tighter">
                   Shop Now
                 </span>
               </div>
-            </button>
-          </div>
+            </div>
+          </Link>
         ))}
       </div>
 
-      {/* Bouton View All */}
+      {/* --- BOUTON VIEW ALL --- */}
       <div className="flex justify-center">
         <Link 
             href="/collections/all" 
             className="group relative border-2 border-zinc-800 px-20 py-5 overflow-hidden transition-all hover:border-white inline-block"
         >
-            {/* Background qui remonte au hover */}
             <div className="absolute inset-0 bg-white translate-y-full group-hover:translate-y-0 transition-transform duration-300"></div>
-            
-            {/* Texte qui change de couleur au hover */}
             <span className="relative z-10 text-xl font-black uppercase italic tracking-[0.2em] group-hover:text-black transition-colors">
-            View All
+              View All
             </span>
         </Link>
       </div>
