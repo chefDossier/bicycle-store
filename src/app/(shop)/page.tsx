@@ -18,7 +18,7 @@ export default function Home() {
       
       <div className="relative z-10 bg-black">
         {/* 2. Navigation par catégories rapides */}
-        <Products />
+        <Products />  
         
         {/* 3. Réassurance immédiate (Shipping, Warranty...) */}
         <Features /> 
