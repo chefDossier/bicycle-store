@@ -84,7 +84,7 @@ export default function Navbar() {
           <div className="flex-1 hidden md:block"></div>
           <div className="flex items-center text-center">
             <span className="drop-shadow-sm">
-              WE PICK UP THE PHONE! <a href="tel:4802704455" className="hover:underline">480-270-4455</a>
+              WE PICK UP THE PHONE! <a href="tel:4802704455" className="hover:underline">(956) 823-9616</a>
             </span>
           </div>
           <div className="flex-1 flex justify-end items-center gap-5">

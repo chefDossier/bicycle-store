@@ -73,10 +73,10 @@ export default function Footer() {
               <h4 className="text-[10px] font-black uppercase tracking-[0.3em] text-zinc-600">Direct Contact</h4>
               <div className="space-y-4">
                 <a href="tel:4802704455" className="flex items-center gap-3 text-sm font-black hover:text-[#FF0000] transition-colors">
-                  <FaPhoneAlt className="text-[#FF0000]" /> 480-270-4455
+                  <FaPhoneAlt className="text-[#FF0000]" /> (956) 823-9616
                 </a>
-                <a href="mailto:SIKKBICYCLES@GMAIL.COM" className="flex items-center gap-3 text-sm font-black uppercase hover:text-[#FF0000] transition-colors">
-                  <FaEnvelope className="text-[#FF0000]" /> SIKKBICYCLES@GMAIL.COM
+                <a href="contactus@sikk.net" className="flex items-center gap-3 text-sm font-black uppercase hover:text-[#FF0000] transition-colors">
+                  <FaEnvelope className="text-[#FF0000]" /> CONTACTUS@SIKK.NET
                 </a>
               </div>
             </div>

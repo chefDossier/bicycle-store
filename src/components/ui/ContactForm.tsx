@@ -41,11 +41,11 @@ export default function ContactForm() {
         <div className="flex flex-wrap justify-center gap-8 md:gap-16 border-y border-zinc-900/50 py-8">
            <div className="group cursor-pointer">
               <p className="text-[10px] text-zinc-600 font-black uppercase mb-2 group-hover:text-red-600 transition-colors">Call the shop</p>
-              <a href="tel:480-270-4455" className="text-lg font-black tracking-tighter">480.270.4455</a>
+              <a href="tel:(956) 823-9616" className="text-lg font-black tracking-tighter">(956) 823-9616</a>
            </div>
            <div className="group cursor-pointer">
               <p className="text-[10px] text-zinc-600 font-black uppercase mb-2 group-hover:text-red-600 transition-colors">Send a wire</p>
-              <a href="mailto:SIKKBICYCLES@GMAIL.COM" className="text-lg font-black tracking-tighter uppercase">Sikkbicycles@gmail.com</a>
+              <a href="contactus@sikk.net" className="text-lg font-black tracking-tighter uppercase">CONTACTUS@SIKK.NET</a>
            </div>
         </div>
       </div>

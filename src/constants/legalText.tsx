@@ -98,7 +98,7 @@ export const LEGAL_CONTENT = {
         "Questions about the Terms of Service should be sent to us at beachcruiserstore@gmail.com.",
         "SIKK BICYCLES",
         "2824 N POWER RD UNIT 113 MESA, AZ 85215",
-        "480-270-4455"
+        "(956) 823-9616"
       ]}
     ]
   },
@@ -124,7 +124,7 @@ export const LEGAL_CONTENT = {
       { title: "Contact", 
         content: [
           "Should you have any questions about our privacy practices or this Privacy Policy, please contact us:",
-          "Email: sikkbicycles@gmail.com", // Sera rendu en lien mailto dans le composant
+          "Email: contactus@sikk.net", // Sera rendu en lien mailto dans le composant
           "Address: 2824 North Power Road, UNIT 113 SIKK BICYCLES, Mesa, AZ, 85215, US."
         ] 
       },
@@ -137,7 +137,7 @@ export const LEGAL_CONTENT = {
           "You understand that you do not have to sign up for this program in order to make any purchases, and your consent is not a condition of any purchase with SIKK BICYCLES. Your participation is completely voluntary.",
           "We do not charge for the Service, but you are responsible for all charges and fees associated with text messaging imposed by your wireless provider. Message frequency varies. Message and data rates may apply.",
           "You may opt-out of the Service at any time. Text the single keyword command STOP to +18665309067 or click the unsubscribe link (where available) in any text message to cancel. You'll receive a one-time opt-out confirmation text message.",
-          "For Service support or assistance, text HELP to +18665309067 or email sikkbicycles@gmail.com.",
+          "For Service support or assistance, text HELP to +18665309067 or email contactus@sikk.net.",
           "We may change any short code or telephone number we use to operate the Service at any time and will notify you of these changes. You acknowledge that any messages, including any STOP or HELP requests, you send to a short code or telephone number we have changed may not be received.",
           "The wireless carriers supported by the Service are not liable for delayed or undelivered messages. You agree to provide us with a valid mobile number.",
           "To the extent permitted by applicable law, you agree that we will not be liable for failed, delayed, or misdirected delivery of any information sent through the Service, any errors in such information, and/or any action you may or may not take in reliance on the information or Service.",

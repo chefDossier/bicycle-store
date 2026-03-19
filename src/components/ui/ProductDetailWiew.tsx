@@ -58,25 +58,41 @@ export default function ProductDetailView({
   const [selectedColor, setSelectedColor] = useState(initialColor);
   const [openAccordion, setOpenAccordion] = useState<string | null>("desc");
 
-  // Calcul du style du bouton dynamique selon la couleur sélectionnée
+ // LOGIQUE DE CONTRASTE DU BOUTON
   const buttonStyle = useMemo(() => {
     if (!product.colors || product.colors.length === 0) {
-      return { bg: "white", text: "black", border: "white" };
+      return { border: "#ffffff", text: "#ffffff" };
     }
+
     const found = (product.colors as any[]).find(c => 
       typeof c === "string" ? c === selectedColor : c.name === selectedColor
     );
+
     const hex = (found && typeof found === "object") ? found.code.toLowerCase() : "#ffffff";
-    const isTooDark = ["#000000", "black", "#111111", "#0a0a0a"].includes(hex);
+    
+    // LISTE DÉTECTÉE DANS TES PRODUITS (NUANCES SOMBRES)
+    const darkColors = [
+      "#000000", // Black standard
+      "#0a0a0a", // Stealth Matte Black (ID 101)
+      "#1a1a1a", // Stealth Black / Matte Black (ID 1, ID 5)
+      "#121212", // Flat Black (ID 2)
+      "#333333", // Chrome/Black (ID 102)
+      "#06402b", // Forest Green (ID 3) - Très sombre, proche du noir
+      "black"
+    ];
+
+    // Vérification de la présence dans la liste
+    const isTooDark = darkColors.includes(hex);
 
     if (isTooDark) {
-      return { bg: "#ffffff", text: "#000000", border: "#ffffff" };
+      // REND LE BOUTON VISIBLE AVEC DU BLANC
+      return { border: "#ffffff", text: "#ffffff" };
     } else {
-      return { bg: "transparent", text: hex, border: hex };
+      // PROPAGATION DOUCE DE LA COULEUR ORIGINALE
+      return { border: hex, text: hex };
     }
-  }, [selectedColor, product.colors]);
+  }, [selectedColor, product.colors]);;
 
-  // Génération de l'URL pour le checkout avec les paramètres du produit
   const checkoutUrl = useMemo(() => {
     const params = new URLSearchParams({
       id: product.id.toString(),
@@ -122,7 +138,7 @@ export default function ProductDetailView({
           </AnimatePresence>
         </div>
         
-        <div className="flex gap-2 overflow-x-auto overflow-y-hidden pb-2 items-center no-scrollbar select-none">
+        <div className="flex gap-2 overflow-x-auto pb-2 items-center no-scrollbar select-none">
           {product.images.map((img, idx) => (
             <button
               key={idx}
@@ -143,9 +159,11 @@ export default function ProductDetailView({
           {product.name}
         </h1>
         
-        <p className="text-2xl font-bold mb-1 tracking-tight">${product.price.toLocaleString(undefined, { minimumFractionDigits: 2 })}</p>
+        <p className="text-2xl font-bold mb-1 tracking-tight text-[#FF0000]">
+          ${product.price.toLocaleString(undefined, { minimumFractionDigits: 2 })}
+        </p>
         
-        <p className="text-[10px] uppercase tracking-widest text-zinc-500 mb-6">
+        <p className="text-[10px] uppercase tracking-widest text-zinc-500 mb-6 font-bold">
           Price subject to availability.
         </p>
 
@@ -174,29 +192,26 @@ export default function ProductDetailView({
           </div>
         )}
 
-        {/* BOUTON D'ACTION REDIRIGEANT VERS LE CHECKOUT */}
+        {/* BOUTON D'ACTION DYNAMIQUE */}
         <div className="flex flex-col gap-3 mb-6">
-        <Link 
-            href={checkoutUrl} 
-            className="block w-full cursor-pointer group"
-        >
+          <Link href={checkoutUrl} className="block w-full">
             <motion.button 
-            whileTap={{ scale: 0.98 }}
-            // Ajout de cursor-pointer ici aussi pour être certain, 
-            // et pointer-events-none sur le div interne pour que le lien capte tout
-            className="w-full border-2 py-4 text-[11px] font-black uppercase tracking-[0.2em] transition-all duration-300 flex items-center justify-center gap-2 overflow-hidden relative cursor-pointer"
-            style={{ 
-                backgroundColor: buttonStyle.bg,
+              whileTap={{ scale: 0.98 }}
+              className="w-full bg-transparent border-2 py-4 text-[11px] font-black uppercase tracking-[0.4em] transition-all duration-300 flex items-center justify-center gap-2 relative group overflow-hidden"
+              style={{ 
                 borderColor: buttonStyle.border, 
                 color: buttonStyle.text 
-            }}
+              }}
             >
-            <div className="flex items-center gap-2 pointer-events-none">
+              {/* Overlay Hover Rouge */}
+              <div className="absolute inset-0 bg-[#FF0000] translate-y-full group-hover:translate-y-0 transition-transform duration-300 -z-10" />
+              
+              <div className="flex items-center gap-2 group-hover:text-white transition-colors">
                 <HiEnvelope className="group-hover:translate-x-1 transition-transform" />
                 Inquire Now
-            </div>
+              </div>
             </motion.button>
-        </Link>
+          </Link>
         </div>
 
         {/* GRILLE TECHNIQUE */}
@@ -265,13 +280,8 @@ export default function ProductDetailView({
               <div key={item.id} className="group flex flex-col">
                 <Link href={`/products/${item.id}`} className="block">
                   <div className="relative aspect-square bg-zinc-900 rounded-sm overflow-hidden mb-2 border border-zinc-800 group-hover:border-[#FF0000] transition-colors duration-300">
-                    <Image 
-                      src={item.img} 
-                      alt={item.name} 
-                      fill 
-                      className="object-cover p-2 group-hover:scale-110 transition-transform duration-700" 
-                    />
-                    <div className="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                    <Image src={item.img} alt={item.name} fill className="object-cover p-2 group-hover:scale-110 transition-transform duration-700" />
+                    <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
                         <span className="text-[8px] font-black bg-white text-black px-2 py-1 -skew-x-12">VIEW</span>
                     </div>
                   </div>
