@@ -13,8 +13,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "VELOX | Dominez la route",
-  description: "Bicyclettes de haute performance",
+  title: "SIKK BICYCLES | Quality Fat tyre Beach cruisers",
+  description: "SIKK Fat tyre Beach cruisers, shop top quality bikes with unbeatable prices. Explore our collection of stylish and durable bicycles designed for all fields. Ride in style with SIKK BICYCLES.",
 };
 
 export default function RootLayout({
