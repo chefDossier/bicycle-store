@@ -1,15 +1,12 @@
 "use client";
 
-import React, { useState, useMemo } from "react";
+import { useState, useMemo } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 
-// Import du store
-import { useCartStore } from "@/store/useCartStore";
-
 // React-Icons
-import { HiXMark, HiPlus, HiChevronDown, HiOutlineScale, HiOutlineLink } from "react-icons/hi2";
+import { HiXMark, HiChevronDown, HiOutlineScale, HiOutlineLink, HiEnvelope } from "react-icons/hi2";
 import { MdOutlineDirectionsBike, MdOutlineSettingsInputComponent, MdOutlineStraighten, MdOutlineRadioButtonChecked } from "react-icons/md";
 
 interface ProductColor {
@@ -22,7 +19,7 @@ interface Product {
   name: string;
   price: number;
   category: string; 
-  type: string; // AJOUTÉ : Pour correspondre aux besoins du store
+  type: string;
   description: string;
   images: string[];
   colors?: string[] | ProductColor[];
@@ -51,11 +48,6 @@ export default function ProductDetailView({
   relatedProducts = [] 
 }: ProductDetailViewProps) {
   const [selectedImage, setSelectedImage] = useState(0);
-  const [isAdding, setIsAdding] = useState(false);
-
-  // Actions du store
-  const addItem = useCartStore((state) => state.addItem);
-  const openCart = useCartStore((state) => state.openCart);
 
   const initialColor = useMemo(() => {
     if (!product.colors || product.colors.length === 0) return "Standard";
@@ -65,29 +57,6 @@ export default function ProductDetailView({
 
   const [selectedColor, setSelectedColor] = useState(initialColor);
   const [openAccordion, setOpenAccordion] = useState<string | null>("desc");
-
-  // LOGIQUE D'AJOUT AU PANIER CORRIGÉE
-  const handleAddToCart = () => {
-    setIsAdding(true);
-    
-    addItem({
-      id: `${product.id}-${selectedColor}`, 
-      productId: product.id.toString(), // AJOUTÉ : Identifiant de base du produit
-      name: product.name,
-      price: product.price,
-      img: product.images[0],
-      quantity: 1,
-      category: product.category,
-      type: product.type || "product", // AJOUTÉ : Pour les suggestions dynamiques
-      color: selectedColor
-    } as any);
-
-    setTimeout(() => {
-      setIsAdding(false);
-      if (onClose) onClose(); 
-      openCart();
-    }, 600);
-  };
 
   const buttonStyle = useMemo(() => {
     if (!product.colors || product.colors.length === 0) {
@@ -164,9 +133,7 @@ export default function ProductDetailView({
         <p className="text-2xl font-bold mb-1 tracking-tight">${product.price.toLocaleString(undefined, { minimumFractionDigits: 2 })}</p>
         
         <p className="text-[10px] uppercase tracking-widest text-zinc-500 mb-6">
-          <Link href="/policies/shipping-policy" className="hover:text-white underline transition-colors">
-            Shipping
-          </Link> calculated at checkout.
+          Price subject to availability.
         </p>
 
         {/* SÉLECTEUR DE COULEUR */}
@@ -194,34 +161,22 @@ export default function ProductDetailView({
           </div>
         )}
 
-        {/* BOUTONS D'ACHAT */}
+        {/* BOUTONS D'ACTION (NETTOYÉS) */}
         <div className="flex flex-col gap-3 mb-6">
           <motion.button 
             whileTap={{ scale: 0.98 }}
-            onClick={handleAddToCart}
-            disabled={isAdding}
             className="w-full border-2 py-4 text-[11px] font-black uppercase tracking-[0.2em] transition-all duration-300 group flex items-center justify-center gap-2 overflow-hidden relative"
             style={{ 
-              backgroundColor: isAdding ? "#00FF00" : buttonStyle.bg,
-              borderColor: isAdding ? "#00FF00" : buttonStyle.border, 
-              color: isAdding ? "#000" : buttonStyle.text 
+              backgroundColor: buttonStyle.bg,
+              borderColor: buttonStyle.border, 
+              color: buttonStyle.text 
             }}
           >
-            <AnimatePresence mode="wait">
-              {isAdding ? (
-                <motion.span key="added" initial={{ y: 20 }} animate={{ y: 0 }} exit={{ y: -20 }}>Added!</motion.span>
-              ) : (
-                <motion.div key="add" className="flex items-center gap-2" initial={{ y: 20 }} animate={{ y: 0 }} exit={{ y: -20 }}>
-                  <HiPlus className="group-hover:rotate-90 transition-transform" />
-                  Add to Cart
-                </motion.div>
-              )}
-            </AnimatePresence>
+            <div className="flex items-center gap-2">
+              <HiEnvelope className="group-hover:translate-x-1 transition-transform" />
+              Inquire Now
+            </div>
           </motion.button>
-
-          <button className="w-full bg-[#5901ff] py-4 text-[11px] font-black uppercase tracking-[0.2em] flex items-center justify-center gap-2 hover:bg-[#4a00d6] transition-colors shadow-[0_5px_15px_rgba(89,1,255,0.2)] text-white">
-            Buy with <span className="font-serif italic text-xl lowercase tracking-normal">shop</span>
-          </button>
         </div>
 
         {/* GRILLE TECHNIQUE */}
@@ -250,7 +205,7 @@ export default function ProductDetailView({
         <div className="border-t border-zinc-800">
           {[
             { id: 'desc', label: 'Description', content: product.description },
-            { id: 'ship', label: 'Shipping Information', content: "We ship out the next business day. $99 Flat Rate Shipping on all bicycles." },
+            { id: 'ship', label: 'Availability', content: "Contact us for stock availability and local delivery options." },
             { id: 'ask', label: 'Ask a Question' }
           ].map((item) => (
             <div key={item.id} className="border-b border-zinc-800">
@@ -280,7 +235,7 @@ export default function ProductDetailView({
           ))}
         </div>
 
-        {/* PAIRS WELL WITH - CORRIGÉ AVEC TOUS LES PARAMÈTRES REQUIS */}
+        {/* PAIRS WELL WITH - SANS ACTIONS DE PANIER */}
         <div className="mt-12">
           <h3 className="text-[10px] font-black uppercase tracking-[0.3em] mb-6 italic text-zinc-500 border-b border-zinc-800 pb-2">
             Pairs Well With
@@ -303,32 +258,8 @@ export default function ProductDetailView({
                   <h4 className="text-[8px] font-black uppercase leading-tight line-clamp-2 mb-1 group-hover:text-[#FF0000] transition-colors">
                     {item.name}
                   </h4>
-                </Link>
-
-                <div className="flex items-center justify-between mt-auto">
                   <p className="text-[9px] font-bold text-zinc-400">${item.price}</p>
-                  
-                  <button 
-                    onClick={(e) => {
-                      e.preventDefault();
-                      addItem({
-                        id: `${item.id}-Standard`, // Formaté pour éviter les conflits
-                        productId: item.id.toString(),
-                        name: item.name,
-                        price: item.price,
-                        img: item.img,
-                        quantity: 1,
-                        category: item.category || "accessories",
-                        type: item.type || "acc", // Donnée requise
-                        color: "Standard"
-                      } as any);
-                      openCart();
-                    }}
-                    className="text-white hover:text-[#FF0000] transition-colors p-1"
-                  >
-                    <HiPlus size={14} />
-                  </button>
-                </div>
+                </Link>
               </div>
             ))}
           </div>

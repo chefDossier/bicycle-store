@@ -3,20 +3,14 @@
 import { useState, useEffect } from "react";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
-import { HiOutlineBars3, HiOutlineUser, HiOutlineShoppingCart } from "react-icons/hi2";
+import { HiOutlineBars3, HiOutlineUser } from "react-icons/hi2";
 import { FaInstagram, FaFacebookF, FaYoutube, FaTiktok } from "react-icons/fa";
 import MobileMenu from "./MobileMenu"; 
 import Link from "next/link";
-// On importe le store pour piloter le panier
-import { useCartStore } from "@/store/useCartStore";
 
 export default function Navbar() {
   const [isSticky, setIsSticky] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  
-  // Récupération des fonctions et données du store
-  const openCart = useCartStore((state) => state.openCart);
-  const cartItemsCount = useCartStore((state) => state.items.length);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -69,27 +63,15 @@ export default function Navbar() {
         </Link>
       </div>
 
-      {/* Icônes de droite */}
-      <div className="flex-1 flex justify-end gap-8 items-center">
+      {/* Icône de droite (Profil uniquement) */}
+      <div className="flex-1 flex justify-end items-center">
         <Link 
             href="/login" 
-            className="text-white hover:text-[#FF0000] transition-all hover:scale-110 flex items-center justify-center"
+            className="text-white hover:text-[#FF0000] transition-all hover:scale-110 flex items-center justify-center p-2"
+            title="Account"
             >
             <HiOutlineUser className="w-7 h-7" />
         </Link>
-        
-        {/* BOUTON PANIER - Déclenche l'ouverture du CartSidebar */}
-        <button 
-          onClick={openCart}
-          className="relative text-white hover:text-[#FF0000] transition-all group hover:scale-110"
-        >
-          <HiOutlineShoppingCart className="w-7 h-7 group-hover:drop-shadow-[0_0_15px_rgba(255,0,0,0.8)]" />
-          {cartItemsCount > 0 && (
-            <span className="absolute -top-1 -right-1 bg-[#FF0000] text-[9px] font-black w-4 h-4 flex items-center justify-center rounded-full border border-black text-white shadow-[0_0_8px_rgba(255,0,0,0.5)]">
-              {cartItemsCount}
-            </span>
-          )}
-        </button>
       </div>
     </div>
   );
@@ -131,7 +113,7 @@ export default function Navbar() {
         )}
       </AnimatePresence>
 
-      {/* Menus latéraux */}
+      {/* Menu mobile latéral */}
       <MobileMenu isOpen={isMenuOpen} onClose={() => setIsMenuOpen(false)} />
     </header>
   );
