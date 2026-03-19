@@ -58,6 +58,7 @@ export default function ProductDetailView({
   const [selectedColor, setSelectedColor] = useState(initialColor);
   const [openAccordion, setOpenAccordion] = useState<string | null>("desc");
 
+  // Calcul du style du bouton dynamique selon la couleur sélectionnée
   const buttonStyle = useMemo(() => {
     if (!product.colors || product.colors.length === 0) {
       return { bg: "white", text: "black", border: "white" };
@@ -74,6 +75,18 @@ export default function ProductDetailView({
       return { bg: "transparent", text: hex, border: hex };
     }
   }, [selectedColor, product.colors]);
+
+  // Génération de l'URL pour le checkout avec les paramètres du produit
+  const checkoutUrl = useMemo(() => {
+    const params = new URLSearchParams({
+      id: product.id.toString(),
+      name: product.name,
+      price: product.price.toString(),
+      img: product.images[selectedImage] || product.images[0],
+      color: selectedColor
+    });
+    return `/checkout?${params.toString()}`;
+  }, [product, selectedImage, selectedColor]);
 
   const toggleAccordion = (item: string) => {
     setOpenAccordion(openAccordion === item ? null : item);
@@ -161,22 +174,29 @@ export default function ProductDetailView({
           </div>
         )}
 
-        {/* BOUTONS D'ACTION (NETTOYÉS) */}
+        {/* BOUTON D'ACTION REDIRIGEANT VERS LE CHECKOUT */}
         <div className="flex flex-col gap-3 mb-6">
-          <motion.button 
+        <Link 
+            href={checkoutUrl} 
+            className="block w-full cursor-pointer group"
+        >
+            <motion.button 
             whileTap={{ scale: 0.98 }}
-            className="w-full border-2 py-4 text-[11px] font-black uppercase tracking-[0.2em] transition-all duration-300 group flex items-center justify-center gap-2 overflow-hidden relative"
+            // Ajout de cursor-pointer ici aussi pour être certain, 
+            // et pointer-events-none sur le div interne pour que le lien capte tout
+            className="w-full border-2 py-4 text-[11px] font-black uppercase tracking-[0.2em] transition-all duration-300 flex items-center justify-center gap-2 overflow-hidden relative cursor-pointer"
             style={{ 
-              backgroundColor: buttonStyle.bg,
-              borderColor: buttonStyle.border, 
-              color: buttonStyle.text 
+                backgroundColor: buttonStyle.bg,
+                borderColor: buttonStyle.border, 
+                color: buttonStyle.text 
             }}
-          >
-            <div className="flex items-center gap-2">
-              <HiEnvelope className="group-hover:translate-x-1 transition-transform" />
-              Inquire Now
+            >
+            <div className="flex items-center gap-2 pointer-events-none">
+                <HiEnvelope className="group-hover:translate-x-1 transition-transform" />
+                Inquire Now
             </div>
-          </motion.button>
+            </motion.button>
+        </Link>
         </div>
 
         {/* GRILLE TECHNIQUE */}
@@ -235,7 +255,7 @@ export default function ProductDetailView({
           ))}
         </div>
 
-        {/* PAIRS WELL WITH - SANS ACTIONS DE PANIER */}
+        {/* PAIRS WELL WITH */}
         <div className="mt-12">
           <h3 className="text-[10px] font-black uppercase tracking-[0.3em] mb-6 italic text-zinc-500 border-b border-zinc-800 pb-2">
             Pairs Well With
@@ -252,7 +272,7 @@ export default function ProductDetailView({
                       className="object-cover p-2 group-hover:scale-110 transition-transform duration-700" 
                     />
                     <div className="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
-                       <span className="text-[8px] font-black bg-white text-black px-2 py-1 -skew-x-12">VIEW</span>
+                        <span className="text-[8px] font-black bg-white text-black px-2 py-1 -skew-x-12">VIEW</span>
                     </div>
                   </div>
                   <h4 className="text-[8px] font-black uppercase leading-tight line-clamp-2 mb-1 group-hover:text-[#FF0000] transition-colors">
